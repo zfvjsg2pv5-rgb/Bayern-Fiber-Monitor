@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bayern Glasfaser Monitor - Deutsche Telekom</title>
+    <style>
+        :root {
+            --color-white: #ffffff;
+            --color-cream-50: #fcfcf9;
+            --color-gray-200: #f5f5f5;
+            --color-gray-300: #a7a9a9;
+            --color-slate-500: #626c7c;
+            --color-brown-600: #5e5240;
+            --color-charcoal-700: #1f2121;
+            --color-charcoal-800: #262828;
+            --color-slate-900: #133c3b;
+            --color-teal-500: #218085;
+            --color-teal-600: #1d7480;
+            --color-red-500: #c0152f;
+            --color-orange-500: #a84b2f;
+            --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--color-cream-50);
+            color: var(--color-slate-900);
+            font-family: var(--font-family);
+            line-height: 1.5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--color-teal-500);
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: var(--color-slate-900);
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--color-slate-500);
+            font-size: 14px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            background: var(--color-teal-500);
+            color: var(--color-white);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--color-teal-600);
+        }
+
+        .btn.secondary {
+            background: var(--color-gray-200);
+            color: var(--color-slate-900);
+        }
+
+        .btn.secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--color-white);
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            font-size: 18px;
+            margin: 0;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-construction {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-planned {
+            background: #cfe2ff;
+            color: #084298;
+        }
+
+        .status-crisis {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-paused {
+            background: #e7d4f5;
+            color: #521751;
+        }
+
+        .risk-high {
+            color: var(--color-red-500);
+            font-weight: 600;
+        }
+
+        .risk-medium {
+            color: var(--color-orange-500);
+            font-weight: 600;
+        }
+
+        .risk-low {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .section {
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--color-slate-500);
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .section-content {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .item-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .item-list li {
+            padding: 6px 0;
+            padding-left: 20px;
+            position: relative;
+            font-size: 13px;
+        }
+
+        .item-list li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--color-teal-500);
+        }
+
+        .problem-item {
+            background: #fff3cd;
+            padding: 8px 12px;
+            border-radius: 4px;
+            border-left: 3px solid var(--color-orange-500);
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .opportunity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .opportunity-card {
+            background: linear-gradient(135deg, #e8f5f5 0%, #f5fffe 100%);
+            border: 2px solid var(--color-teal-500);
+            border-radius: 6px;
+            padding: 15px;
+            font-size: 13px;
+        }
+
+        .opportunity-card h4 {
+            color: var(--color-teal-600);
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .opportunity-card .detail {
+            margin: 6px 0;
+            color: var(--color-slate-500);
+        }
+
+        .key-insight {
+            background: #f8f9fa;
+            border-left: 4px solid var(--color-teal-500);
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .key-insight strong {
+            display: block;
+            color: var(--color-slate-900);
+            margin-bottom: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        th {
+            background: var(--color-gray-200);
+            padding: 10px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #ddd;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: var(--color-gray-200);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-buttons button {
+            padding: 6px 12px;
+            border: 1px solid #ddd;
+            background: var(--color-white);
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-buttons button.active {
+            background: var(--color-teal-500);
+            color: var(--color-white);
+            border-color: var(--color-teal-500);
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--color-gray-300);
+            font-size: 12px;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🗺️ Bayern Glasfaser-Monitor</h1>
+            <p class="subtitle">Echtzeit-Überwachung der Konkurrenzaktivitäten und Telekom-Chancen | Stand: Dezember 2025</p>
+        </header>
+
+        <div class="controls">
+            <button class="btn" onclick="toggleView('overview')">Übersicht</button>
+            <button class="btn secondary" onclick="toggleView('opportunities')">Telekom-Chancen</button>
+            <button class="btn secondary" onclick="toggleView('problems')">Probleme &amp; Risiken</button>
+            <button class="btn secondary" onclick="toggleView('detailed')">Detaillierte Daten</button>
+        </div>
+
+        <div id="overview" class="view-section">
+            <h2 style="margin-bottom: 20px;">Konkurrenz-Status in Bayern</h2>
+            
+            <div class="grid">
+                <!-- Deutsche Glasfaser -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Deutsche Glasfaser</h2>
+                        <span class="status-badge status-crisis">⚠️ KRISE</span>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">Risiko-Level</div>
+                        <div class="risk-high">SEHR HOCH</div>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">Aktive Projekte</div>
+                        <ul class="item-list">
+                            <li>Geförderte Ausbaugebiete in Bayern</li>
+                            <li>550.000 HH Ziel (jetzt halbiert)</li>
+                        </ul>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">Im Bau / Verzögert</div>
+                        <ul class="item-list">
+                            <li><strong>Isen (273 HH):</strong> Kein Auftragnehmer 2023-2024</li>
+                            <li>Baustart erst Juli 2025</li>
+                            <li>Tiefbaufortschritt nur 31,8%</li>
+                        </ul>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">Finanzkrise-Signale</div>
+                        <div class="problem-item">Finanzierungskosten gestiegen - kann kaum noch refinanzieren</div>
+                        <div class="problem-item">Ausbauziele um 50% reduziert</div>
+                        <div class="problem-item">Expansion könnte in 2 Jahren komplett stoppen</div>
+                        <div class="problem-item">Massenentlassungen angekündigt</div>
+                    </div>
+                </div>
+
+                <!-- Unsere Grüne Glasfaser -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Unsere Grüne Glasfaser (UGG)</h2>
+                        <span class="status-badge status-paused">⏸️ PAUSE</span>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">Risiko-Level</div>
+                        <div class="risk-high">SEHR HOCH</div>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">Aktive Projekte</div>
+                        <ul class="item-list">
+                            <li>~350 Gemeinden insgesamt</li>
+                            <li>Bad Füssing: Aktiv seit Dez 2024</li>
+                            <li>Lauter-Bernsbach: Baustart Mai 2024</li>
+                        </ul>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">Kritische Entwicklung</div>
+                        <div class="problem-item">Juni 2025: Komplettes Expansions-Team entlassen!</div>
+                        <div class="problem-item">Allianz-Partner kürzt Investitionen massiv</div>
+                        <div class="problem-item">Infrafibre-Übernahme führte zu Chaos</div>
+                        <div class="problem-item">Subunternehmer Phoenix Engineering insolvent (Sept 2025)</div>
+                        <div class="problem-item">Nachrodt-Wiblingwerde: Baustop, Mängel</div>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">Verträge gekündigt</div>
+                        <ul class="item-list">
+                            <li>Schlehdorf: Kooperationsvertrag weg</li>
+                            <li>Kochel am See: Kooperationsvertrag weg</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Leonet -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Leonet</h2>
+                        <span class="status-badge status-paused">⏸️ PAUSE</span>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">Risiko-Level</div>
+                        <div class="risk-high">HOCH</div>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">Noch Aktiv</div>
+                        <ul class="item-list">
+                            <li>Rohrbach (aktiv seit Nov 2025) ✓</li>
+                            <li>Gundelsheim</li>
+                            <li>3.500 km Leitungen in 200+ Gemeinden</li>
+                        </ul>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">Gestoppte Projekte</div>
+                        <ul class="item-list">
+                            <li><strong>Mai 2025:</strong> Alle eigenwirtsch. Projekte pausiert!</li>
+                            <li>Odenwaldallianz: 5 Gemeinden verzögert</li>
+                            <li>Rotthalmünster: 2.000 HH auf Eis</li>
+                            <li>Altenkunstadt: Ausbau abgesagt</li>
+                            <li>Erlenbach: Vermarktung pausiert</li>
+                            <li>Schorndorf: Verzögerung bis 2028</li>
+                        </ul>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">Grund</div>
+                        <div class="problem-item">Infrafibre-Übernahme durch UGG (Dez 2024)</div>
+                        <div class="problem-item">Wirtschaftliche Rahmenbedingungen</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="key-insight">
+                <strong>🎯 Strategische Erkenntnisse für Deutsche Telekom:</strong>
+                <br><br>
+                <strong>1. Marktkonsolidierung:</strong> Alle drei Konkurrenten in Schwierigkeiten - Branchenkrise real
+                <br><br>
+                <strong>2. DG-Risiko:</strong> Finanzierungskrise könnte zu Stillstand in 24 Monaten führen
+                <br><br>
+                <strong>3. UGG-Lähmung:</strong> Expansionsstop seit Juni 2025 - 350 Gemeinden betroffen, neue Gebiete nicht mehr akquiriert
+                <br><br>
+                <strong>4. Leonet-Pause:</strong> Eigenwirtschaftliche Projekte seit Mai 2025 paused - Focus nur noch auf Fertigstellung
+                <br><br>
+                <strong>5. Telekom-Position:</strong> Aggressive Expansion mit 20% Nachfrage (Spitzenwert bundesweit) - Chance auf Marktanteile
+            </div>
+        </div>
+
+        <div id="opportunities" class="view-section" style="display: none;">
+            <h2 style="margin-bottom: 20px;">🚀 Hochwertige Telekom-Chancen in Bayern</h2>
+            
+            <p style="margin-bottom: 20px; color: var(--color-slate-500);">
+                Gemeinden wo Konkurrenten pausieren, Verträge gekündigt haben oder in Finanzkrise sind - und wo Vermarktungschancen hervorragend sind:
+            </p>
+
+            <div class="opportunity-grid">
+                <!-- Rotthalmünster -->
+                <div class="opportunity-card">
+                    <h4>🏆 Rotthalmünster</h4>
+                    <div class="detail"><strong>Landkreis:</strong> Rottal-Inn</div>
+                    <div class="detail"><strong>Haushalte:</strong> ~2.000</div>
+                    <div class="detail"><strong>Status:</strong> 25% Vormarketings-Quote erreicht, aber Leonet pausiert seit Mai 2025</div>
+                    <div class="detail"><strong>Vermarktung:</strong> ⭐⭐⭐⭐⭐ sehr gut - Quote bereits erreicht!</div>
+                    <div class="detail" style="margin-top: 10px; background: rgba(255,255,255,0.5); padding: 8px; border-radius: 4px;"><strong>Telekom-Chance:</strong> Gemeinderat könnte Leonet kündigen und zu Telekom wechseln</div>
+                </div>
+
+                <!-- Odenwaldallianz -->
+                <div class="opportunity-card">
+                    <h4>🏆 Odenwaldallianz (5 Gemeinden)</h4>
+                    <div class="detail"><strong>Landkreis:</strong> Miltenberg (Baden-Württemberg nahe Bayern)</div>
+                    <div class="detail"><strong>Gemeinden:</strong> Amorbach, Kleinheubach, Laudenbach, Eichenbühl, Rüdenau</div>
+                    <div class="detail"><strong>Status:</strong> Leonet verzögert auf unbestimmte Zeit (Mai 2025)</div>
+                    <div class="detail"><strong>Vermarktung:</strong> ⭐⭐⭐⭐ Vorverträge noch gültig</div>
+                    <div class="detail" style="margin-top: 10px; background: rgba(255,255,255,0.5); padding: 8px; border-radius: 4px;"><strong>Telekom-Chance:</strong> Ungeduld wächst - Kunden suchen Alternativanbieter</div>
+                </div>
+
+                <!-- Altenkunstadt -->
+                <div class="opportunity-card">
+                    <h4>🏆 Altenkunstadt</h4>
+                    <div class="detail"><strong>Landkreis:</strong> Lichtenfels (Oberfranken)</div>
+                    <div class="detail"><strong>Status:</strong> Infrafibre-Ausbau komplett abgesagt (2/3 Massenentlassungen)</div>
+                    <div class="detail"><strong>Vermarktung:</strong> ⭐⭐⭐ Betroffen von UGG-Übernahme-Chaos</div>
+                    <div class="detail" style="margin-top: 10px; background: rgba(255,255,255,0.5); padding: 8px; border-radius: 4px;"><strong>Telekom-Chance:</strong> Komplett verlassene Gemeinde - ohne Alternative</div>
+                </div>
+
+                <!-- Erlenbach -->
+                <div class="opportunity-card">
+                    <h4>🏆 Erlenbach</h4>
+                    <div class="detail"><strong>Landkreis:</strong> Miltenberg</div>
+                    <div class="detail"><strong>Status:</strong> Leonet pausiert Vermarktung indefinit</div>
+                    <div class="detail"><strong>Vermarktung:</strong> ⭐⭐⭐ Keine Aktivitäten mehr</div>
+                    <div class="detail" style="margin-top: 10px; background: rgba(255,255,255,0.5); padding: 8px; border-radius: 4px;"><strong>Telekom-Chance:</strong> Kunde unversorgt, Telekom ist einzige gültige Alternative</div>
+                </div>
+
+                <!-- Schorndorf (Cham) -->
+                <div class="opportunity-card">
+                    <h4>🏆 Schorndorf</h4>
+                    <div class="detail"><strong>Landkreis:</strong> Cham (Niederbayern)</div>
+                    <div class="detail"><strong>Haushalte:</strong> 480 im Hauptort</div>
+                    <div class="detail"><strong>Status:</strong> Leonet verzögert bis 2028 (!!)</div>
+                    <div class="detail"><strong>Vermarktung:</strong> ⭐⭐⭐ Kunde wartet zu lange</div>
+                    <div class="detail" style="margin-top: 10px; background: rgba(255,255,255,0.5); padding: 8px; border-radius: 4px;"><strong>Telekom-Chance:</strong> 3 Jahre Wartezeit inakzeptabel - Telekom-Übernahme wahrscheinlich</div>
+                </div>
+
+                <!-- Isen -->
+                <div class="opportunity-card">
+                    <h4>🏆 Isen</h4>
+                    <div class="detail"><strong>Landkreis:</strong> Erding</div>
+                    <div class="detail"><strong>Haushalte:</strong> 273</div>
+                    <div class="detail"><strong>Status:</strong> DG massiv verzögert - Bau erst Juli 2025 gestartet</div>
+                    <div class="detail"><strong>Vermarktung:</strong> ⭐⭐⭐⭐ Geplant, aber Umsetzung fraglich</div>
+                    <div class="detail" style="margin-top: 10px; background: rgba(255,255,255,0.5); padding: 8px; border-radius: 4px;"><strong>Telekom-Chance:</strong> Wenn DG-Krise zu Ausbaustopp führt, kann Telekom übernehmen</div>
+                </div>
+
+                <!-- Bad Füssing (Überlastagentur) -->
+                <div class="opportunity-card">
+                    <h4>🎯 Bad Füssing</h4>
+                    <div class="detail"><strong>Landkreis:</strong> Passau</div>
+                    <div class="detail"><strong>Haushalte:</strong> 3.700 (+ 4 weitere Ortsteile)</div>
+                    <div class="detail"><strong>Status:</strong> UGG aktiv seit Dez 2024 (Bestbewertung) + Telekom plant Überbau Q2/2026</div>
+                    <div class="detail"><strong>Vermarktung:</strong> ⭐⭐⭐⭐⭐ Doppeltes Netz, Premium-Location</div>
+                    <div class="detail" style="margin-top: 10px; background: rgba(255,255,255,0.5); padding: 8px; border-radius: 4px;"><strong>Telekom-Chance:</strong> Aggressiver Überbau zeigt Telekom-Priorität - Vermarktung startet Nov 2025</div>
+                </div>
+            </div>
+
+            <div class="key-insight" style="margin-top: 30px;">
+                <strong>💡 Actionable Insights:</strong>
+                <br><br>
+                <strong>Priorität 1 (Soft Target):</strong> Rotthalmünster, Odenwaldallianz - Vorverträge bereits da, nur Wartezeit auflösen
+                <br><br>
+                <strong>Priorität 2 (Quick Win):</strong> Schorndorf, Isen - DG/Leonet-Krise nutzbar
+                <br><br>
+                <strong>Priorität 3 (Überbau-Strategie):</strong> Bad Füssing - präventiv Marktanteil abholen (UGG/Telekom Doppel-Strategie)
+                <br><br>
+                <strong>Vermarktungsargument:</strong> &quot;Konkurrenten pausieren - Telekom ist der zuverlässige Partner mit garantiertem Ausbau und schnellstem Start&quot;
+            </div>
+        </div>
+
+        <div id="problems" class="view-section" style="display: none;">
+            <h2 style="margin-bottom: 20px;">⚠️ Kritische Probleme &amp; Risiken</h2>
+
+            <div class="grid">
+                <div class="card">
+                    <h3 style="margin-bottom: 15px; color: var(--color-red-500);">Deutsche Glasfaser - FINANZIELLE KRISE</h3>
+                    <div class="section">
+                        <div class="section-title">Kernproblem</div>
+                        <ul class="item-list">
+                            <li>Finanzierungskosten gestiegen - kann kaum noch refinanzieren</li>
+                            <li>Eigenkapital und Fremdkapital schwer aufzubringen</li>
+                            <li>Hohe Tiefbaukosten + gestiegene Materialpreise</li>
+                        </ul>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">Konkrete Auswirkungen</div>
+                        <ul class="item-list">
+                            <li>Ausbauziele um 50% reduziert (4 Mio → vermutlich 2-3 Mio HH)</li>
+                            <li>Expansion könnte in 24 Monaten komplett stoppen</li>
+                            <li>Massenentlassungen angekündigt</li>
+                            <li>Subunternehmer insolvent (Soli Infratechnik)</li>
+                        </ul>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">Bayern-Impact</div>
+                        <div class="problem-item">Isen: 2 Jahre Verzögerung, Baustart erst Juli 2025</div>
+                        <div class="problem-item">Markt Isen: 273 HH - Tiefbaufortschritt nur 31,8%</div>
+                        <div class="problem-item">Risiko: Bauabbruch wenn Finanzierung zusammenbricht</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 15px; color: var(--color-red-500);">UGG - EXPANSIONSSTOP &amp; OPERATIONALE PROBLEME</h3>
+                    <div class="section">
+                        <div class="section-title">Kernproblem</div>
+                        <ul class="item-list">
+                            <li>Juni 2025: Komplettes Expansions-Team entlassen</li>
+                            <li>Allianz-Partner kürzt Investitionen massiv</li>
+                            <li>Infrafibre-Übernahme führte zu Integrations-Chaos</li>
+                            <li>Subunternehmer Phoenix Engineering insolvent (Sept 2025)</li>
+                        </ul>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">Konkrete Auswirkungen</div>
+                        <ul class="item-list">
+                            <li>350 Gemeinden - nur Fertigstellung bestehender Projekte</li>
+                            <li>KEINE neuen Vermarktungen mehr</li>
+                            <li>Nachrodt-Wiblingwerde: Baustop, Bauarbeiter zahlungsunfähig</li>
+                            <li>Schlehdorf &amp; Kochel am See: Verträge gekündigt</li>
+                        </ul>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">Bayern-Impact</div>
+                        <div class="problem-item">Bad Füssing: Zwar aktiv, aber Weitere Projekte blockiert</div>
+                        <div class="problem-item">Lauter-Bernsbach: Baustart Mai 2024, aber Fertigstellung ungewiss</div>
+                        <div class="problem-item">Risiko: Weitere Gemeinden folgen Schlehdorf &amp; Kochel</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 15px; color: var(--color-red-500);">LEONET - EIGENWIRTSCHAFTLICHE PROJEKTE PAUSED</h3>
+                    <div class="section">
+                        <div class="section-title">Kernproblem</div>
+                        <ul class="item-list">
+                            <li>Mai 2025: Alle eigenwirtschaftlichen Projekte paused</li>
+                            <li>Infrafibre-Übernahme durch UGG (Dez 2024) + Integration</li>
+                            <li>Wirtschaftliche Rahmenbedingungen ungünstig</li>
+                        </ul>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">Konkrete Auswirkungen</div>
+                        <ul class="item-list">
+                            <li>Odenwaldallianz (5 Gemeinden): verzögert unbegrenzt</li>
+                            <li>Rotthalmünster (2.000 HH): Vertrag noch gültig, aber keine Aktivität</li>
+                            <li>Altenkunstadt: Ausbau komplett abgesagt</li>
+                            <li>Erlenbach: Vermarktung pausiert</li>
+                            <li>Schorndorf: Verzögerung bis 2028</li>
+                        </ul>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">Bayern-Impact</div>
+                        <div class="problem-item">Focus nur noch auf Fördergebiete + Fertigstellung bestehender Projekte</div>
+                        <div class="problem-item">200+ Gemeinden mit 80.000 HH Potenziell betroffen</div>
+                        <div class="problem-item">Risiko: Weitere Gemeinden folgen, UGG-Integration könnte alles blockieren</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 15px; color: var(--color-orange-500);">TELEKOM-ÜBERBAU - DOPPEL-NETZAUSBAU EFFIZIENZVERSCHWENDUNG</h3>
+                    <div class="section">
+                        <div class="section-title">Problematische Beispiele</div>
+                        <ul class="item-list">
+                            <li><strong>Bad Füssing:</strong> UGG aktiv (Dez 2024) + Telekom plant Q2/2026</li>
+                            <li><strong>Olching:</strong> UGG im Bau (seit Dez 2024) + Telekom plant 2026</li>
+                            <li><strong>Hohenpeißenberg:</strong> UGG fast fertig + Telekom plant Q2/2026</li>
+                        </ul>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">Konsequenzen</div>
+                        <ul class="item-list">
+                            <li>Doppel-Gräben, doppel-Bauarbeiten, doppel-Stressfür Gemeinden</li>
+                            <li>Ressourcenverschwendung: Fachkräfte wo nötig</li>
+                            <li>UGG kritisiert zu Recht: &quot;Volkswirtschaftlicher Unsinn&quot;</li>
+                        </ul>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">Strategischer Kontext</div>
+                        <div class="problem-item">Telekom zeigt aggressives Verhalten - \"Feinde überbauen\"</div>
+                        <div class="problem-item">Signal: Telekom will Marktanteile auch durch Überbau sichern</div>
+                        <div class="problem-item">Gemeinden sind genervt - aber Glasfaser kommt schneller</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="key-insight">
+                <strong>📊 Zusammenfassung Risikolage:</strong>
+                <br><br>
+                <strong>Deutsche Glasfaser:</strong> Finanzielle Krise - Ausbaustopp in 24 Monaten wahrscheinlich | Vertrauen sinkt
+                <br><br>
+                <strong>UGG:</strong> Operatives Chaos - Expansionsstop Juni 2025, Subunternehmer insolvent, Gemeinden kündigen | Vertrauen zusammengebrochen
+                <br><br>
+                <strong>Leonet:</strong> Strategische Pause - Eigenwirtschaftliche Projekte alle paused, Integration unbegrenzt | Ungeduld wächst
+                <br><br>
+                <strong>Markteffekt:</strong> Alle drei Konkurrenten gelähmt - Telekom kann mit zuverlässigem, schnellem Angebot Marktanteile gewinnen
+            </div>
+        </div>
+
+        <div id="detailed" class="view-section" style="display: none;">
+            <h2 style="margin-bottom: 20px;">📋 Detaillierte Datentabelle</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Anbieter</th>
+                        <th>Projektstatus</th>
+                        <th>Gemeinde/Gebiet (Bayern)</th>
+                        <th>Haushalte</th>
+                        <th>Zeitrahmen</th>
+                        <th>Problem/Risiko</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Deutsche Glasfaser</strong></td>
+                        <td>Verzögert</td>
+                        <td>Isen (Erding)</td>
+                        <td>273</td>
+                        <td>Bau: Juli 2025 gestartet</td>
+                        <td>Kein Auftragnehmer 2023-24, Tiefbau 31,8%, Finanzierungskrise</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Deutsche Glasfaser</strong></td>
+                        <td>Geplant</td>
+                        <td>Weitere Fördergebiete</td>
+                        <td>550.000 (Ziel)</td>
+                        <td>2025+ (unsicher)</td>
+                        <td>Ausbauziele um 50% reduziert, Expansion-Stopp in 24 Mo. wahrscheinlich</td>
+                    </tr>
+                    <tr>
+                        <td><strong>UGG</strong></td>
+                        <td>Aktiv</td>
+                        <td>Bad Füssing (Passau)</td>
+                        <td>3.700 +</td>
+                        <td>Seit Dezember 2024</td>
+                        <td>Telekom plant Überbau Q2/2026 (Doppelnetz)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>UGG</strong></td>
+                        <td>Im Bau</td>
+                        <td>Lauter-Bernsbach (Sachsen)</td>
+                        <td>?</td>
+                        <td>Baustart Mai 2024</td>
+                        <td>Baufortschritt unklar, Infrafibre-Integration anhängig</td>
+                    </tr>
+                    <tr>
+                        <td><strong>UGG</strong></td>
+                        <td>Gestoppt</td>
+                        <td>Nachrodt-Wiblingwerde</td>
+                        <td>?</td>
+                        <td>Baustop seit Sept 2025</td>
+                        <td>Subunternehmer Phoenix insolvent, Bauarbeiter ohne Lohn</td>
+                    </tr>
+                    <tr>
+                        <td><strong>UGG</strong></td>
+                        <td>Gekündigt</td>
+                        <td>Schlehdorf</td>
+                        <td>?</td>
+                        <td>Vertrag beendet</td>
+                        <td>Gemeinde kündigt Kooperationsvertrag</td>
+                    </tr>
+                    <tr>
+                        <td><strong>UGG</strong></td>
+                        <td>Gekündigt</td>
+                        <td>Kochel am See</td>
+                        <td>?</td>
+                        <td>Vertrag beendet</td>
+                        <td>Gemeinde kündigt Kooperationsvertrag</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Leonet</strong></td>
+                        <td>Aktiv</td>
+                        <td>Rohrbach (Pfaffenhofen/Ilm)</td>
+                        <td>700+</td>
+                        <td>Seit Nov 2025</td>
+                        <td>Erfolgreich, aber Einzelfall</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Leonet</strong></td>
+                        <td>Paused</td>
+                        <td>Rotthalmünster</td>
+                        <td>2.000</td>
+                        <td>Pause seit Mai 2025</td>
+                        <td>25% Quote erreicht, aber Ausbau indefinit paused</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Leonet</strong></td>
+                        <td>Paused</td>
+                        <td>Odenwaldallianz (5 Gem.)</td>
+                        <td>?</td>
+                        <td>Pause seit Mai 2025</td>
+                        <td>Wirtschaftlich nicht rentabel aktuell</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Leonet</strong></td>
+                        <td>Abgesagt</td>
+                        <td>Altenkunstadt (Lichtenfels)</td>
+                        <td>?</td>
+                        <td>Abgesagt</td>
+                        <td>Infrafibre-Chaos, 2/3 Massenentlassungen</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Leonet</strong></td>
+                        <td>Paused</td>
+                        <td>Erlenbach</td>
+                        <td>?</td>
+                        <td>Vermarktung pausiert</td>
+                        <td>Keine Aktivität</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Leonet</strong></td>
+                        <td>Verzögert</td>
+                        <td>Schorndorf (Cham)</td>
+                        <td>480</td>
+                        <td>2028 (!)</td>
+                        <td>Unakzeptable 3-Jahres-Verzögerung</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Telekom</strong></td>
+                        <td>Vermarktung + Bau geplant</td>
+                        <td>Bad Füssing (Passau)</td>
+                        <td>3.700</td>
+                        <td>Vermarktung Nov 2025, Bau Q2/2026</td>
+                        <td>Aggressiver Überbau - Telekom-Priorität</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Telekom</strong></td>
+                        <td>Bau geplant</td>
+                        <td>Hohenpeißenberg</td>
+                        <td>?</td>
+                        <td>Q2/2026</td>
+                        <td>Überbau über UGG (fast fertig) - Kritik als Geldverbrennung</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Telekom</strong></td>
+                        <td>Bau geplant</td>
+                        <td>Olching (Fürstenfeldbruck)</td>
+                        <td>?</td>
+                        <td>2026</td>
+                        <td>Doppel-Netz mit UGG - ineffizient aber unvermeidlich</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="key-insight" style="margin-top: 30px;">
+                <strong>📌 Datenqualität:</strong> Alle Informationen stammen aus aktuellen Presseberichten, Gemeinde-Websites und Anbieter-Mitteilungen (Stand Dezember 2025)
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p><strong>Bayern Glasfaser-Monitor v1.0</strong> | Aktualisiert: Dezember 2025 | Markus Beckmann, SVP Deutsche Telekom Region Süd</p>
+            <p>Hinweis: Dashboard mit aktuellen Daten aus Presserecherche, Gemeinde-Veröffentlichungen und Anbieter-Statements. Für Planung und strategische Entscheidungen bitte mit aktuellen Daten-Teams aktualisieren.</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleView(viewName) {
+            // Hide all views
+            document.querySelectorAll('.view-section').forEach(el => {
+                el.style.display = 'none';
+            });
+            
+            // Show selected view
+            const view = document.getElementById(viewName);
+            if (view) {
+                view.style.display = 'block';
+            }
+            
+            // Update active button
+            document.querySelectorAll('.controls button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Show overview by default
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelector('.controls button').classList.add('active');
+        });
+    </script>
+</body>
+</html>
